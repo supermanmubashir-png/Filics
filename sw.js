@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "filics-";
-const SHELL_CACHE = "filics-shell-v2";
+const SHELL_CACHE = "filics-shell-v3";
 const APP_SHELL = [
   "./index.html",
   "./manifest.json"
