@@ -26,7 +26,7 @@ icon.png is an external project asset referenced by both index.html and manifest
 ### File Explorer
 - Import multiple files or an entire folder
 - Browse a user-selected folder in browsers that support the File System Access API
-- Create folders, rename, copy, move, share, download and delete
+- Create folders, rename, copy, move, share, download and delete; folder operations include nested library contents
 - Multi-selection, search, sorting and grid/list layouts
 - Images, videos, audio, PDF, archive and document categories
 - Favourites, a private collection and Recently Deleted for app-managed items
@@ -36,12 +36,14 @@ icon.png is an external project asset referenced by both index.html and manifest
 - Photo and video grid
 - Photos, videos, albums, favourites, recently added and private views
 - Full-screen image, video and audio viewing
+- Image rotation, zoom controls, sharing, favourites, details and delete actions
+- Manual photo slideshow with previous/next controls
 - PDF and text previews are available from the File Explorer
 - Imported folder structure is retained for album grouping
 
 ### Utilities and preferences
 - Ten selectable themes, including AMOLED, Midnight, Emerald, Ocean, Sunset, Lavender, Rose, Gold and Simple
-- Simple Mode and animation controls
+- Custom accent colour, adjustable gallery thumbnail sizes, Simple Mode and animation controls
 - Storage usage display, duplicate scan and cleanup suggestions
 - ZIP listing and extraction for supported stored/DEFLATE entries when the browser supports DecompressionStream
 - Install prompt and offline app shell
