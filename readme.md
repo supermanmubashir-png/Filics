@@ -2,7 +2,7 @@
 
 **Your files. Your memories. One place.**
 
-FILICS is a local-first, installable Progressive Web App that combines a file explorer and a photo/video gallery in one responsive interface. It is built with vanilla HTML, CSS and JavaScript; it does not require a backend, account, framework, package manager or build step.
+FILICS is a local-first, installable Progressive Web App that combines a file explorer and a photo/video gallery in one responsive interface with a persistent One UI-inspired bottom navigation bar on desktop and mobile. It is built with vanilla HTML, CSS and JavaScript; it does not require a backend, account, framework, package manager or build step.
 
 ## Project files
 
@@ -24,7 +24,8 @@ icon.png is an external project asset referenced by both index.html and manifest
 - Browser storage usage and estimated quota
 
 ### File Explorer
-- Import multiple files or an entire folder
+- Import multiple files or an entire folder, including nested and empty subfolders when the directory picker is available
+- Folder import uses the browser directory picker where supported, with a folder-input fallback that preserves relative paths
 - Browse a user-selected folder in browsers that support the File System Access API
 - Create folders, rename, copy, move, share, download and delete; folder operations include nested library contents
 - Multi-selection, search, sorting and grid/list layouts
@@ -42,6 +43,7 @@ icon.png is an external project asset referenced by both index.html and manifest
 - Imported folder structure is retained for album grouping
 
 ### Utilities and preferences
+- One UI 9-inspired floating navigation dock, refreshed surfaces and softer card styling
 - Ten selectable themes, including AMOLED, Midnight, Emerald, Ocean, Sunset, Lavender, Rose, Gold and Simple
 - Custom accent colour, adjustable gallery thumbnail sizes, Simple Mode and animation controls
 - Storage usage display, duplicate scan and cleanup suggestions
