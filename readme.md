@@ -24,8 +24,10 @@ icon.png is an external project asset referenced by both index.html and manifest
 - Browser storage usage and estimated quota
 
 ### File Explorer
+- Import a selected folder once and keep the selected root folder and its nested directory structure in FILICS Library
 - Import multiple files or an entire folder, including nested and empty subfolders when the directory picker is available
-- Folder import uses the browser directory picker where supported, with a folder-input fallback that preserves relative paths
+- Folder import uses the browser directory picker where supported, with a folder-input fallback that preserves relative paths and folders containing selected files
+- Folder imports show progress and skip per-file hashing to make large imports less memory-intensive; the browser's storage quota still applies
 - Browse a user-selected folder in browsers that support the File System Access API
 - Create folders, rename, copy, move, share, download and delete; folder operations include nested library contents
 - Multi-selection, search, sorting and grid/list layouts
@@ -36,6 +38,8 @@ icon.png is an external project asset referenced by both index.html and manifest
 ### Gallery
 - Photo and video grid
 - Photos, videos, albums, favourites, recently added and private views
+- Full-screen, edge-to-edge photo viewer with mobile safe-area layout
+- Swipe between photos, pinch to zoom, rotate, share, favourite, view details and download
 - Full-screen image, video and audio viewing
 - Image rotation, zoom controls, sharing, favourites, details and delete actions
 - Manual photo slideshow with previous/next controls
