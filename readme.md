@@ -2,7 +2,7 @@
 
 **Your files. Your memories. One place.**
 
-FILICS is a local-first, installable Progressive Web App that combines a file explorer and a photo/video gallery in one responsive interface with a persistent One UI-inspired bottom navigation bar on desktop and mobile. It is built with vanilla HTML, CSS and JavaScript; it does not require a backend, account, framework, package manager or build step.
+FILICS is a local-first, installable Progressive Web App that combines a file explorer, photo gallery, photo editor and video tools in one responsive interface with a persistent One UI-inspired bottom navigation bar on desktop and mobile. The core app is static and built with vanilla HTML, CSS and JavaScript; it needs no account, framework, package manager or build step. Optional cloud-powered UtiliX AI features require a secure endpoint that you provide.
 
 ## Project files
 
@@ -41,8 +41,13 @@ icon.png is an external project asset referenced by both index.html and manifest
 - Full-screen, edge-to-edge photo viewer with mobile safe-area layout
 - Swipe between photos, pinch to zoom, rotate, share, favourite, view details and download
 - Full-screen image, video and audio viewing
-- Image rotation, zoom controls, sharing, favourites, details and delete actions
-- Manual photo slideshow with previous/next controls
+- Image rotation, pinch zoom, swipe navigation, sharing, favourites, details and delete actions
+- Manual slideshow plus date-based suggested memories and saved Stories
+- Custom albums, imported-folder albums, album covers, multi-select and smart collections
+- Supported JPEG EXIF date and GPS extraction for timeline grouping and Places collections
+- Photo editor: crop ratios, rotation, flips, brightness, contrast, saturation, warmth, filters, text/sticker overlays, undo/redo and save-as-copy
+- Video Studio: browser-supported trim and export to a new WebM copy
+- Private Album: passphrase-derived AES-GCM encryption for FILICS-managed imported media
 - PDF and text previews are available from the File Explorer
 - Imported folder structure is retained for album grouping
 
@@ -52,6 +57,8 @@ icon.png is an external project asset referenced by both index.html and manifest
 - Custom accent colour, adjustable gallery thumbnail sizes, Simple Mode and animation controls
 - Storage usage display, duplicate scan and cleanup suggestions
 - ZIP listing and extraction for supported stored/DEFLATE entries when the browser supports DecompressionStream
+- UtiliX assistant with local organization tools, dictation where browser-supported and optional cloud image/video operations
+- Delete App Data with typed confirmation; clears the FILICS IndexedDB library, app settings, albums, stories, trash and app cache
 - Install prompt and offline app shell
 
 ## Publish with GitHub Pages
@@ -79,12 +86,25 @@ FILICS can only preview file types supported by the browser. Unsupported files c
 
 ## Privacy and data
 
-- No account, analytics service, advertising SDK or application backend is included.
+- No FILICS account, analytics service or advertising SDK is included. A cloud AI endpoint is optional and configured by the user.
 - Imported file contents and app metadata are stored locally in the browser's IndexedDB database.
 - Connected-folder access is permission-based and remains under browser control.
-- The Private Collection is an organizational view, **not encryption or a secure vault**. It hides selected imported items from normal FILICS views but does not protect them from someone with access to the same browser profile.
+- Private Album items imported into FILICS are encrypted with AES-GCM using a key derived from the user's passphrase. The passphrase and derived key are not saved. If the passphrase is lost, FILICS cannot recover encrypted media.
+- Private Album is not the same as an operating-system secure folder. Decrypted media exists in memory while being viewed or edited.
+- Cloud AI operations upload only the explicitly selected media after a confirmation prompt. The configured endpoint receives the file; review and trust the endpoint before using it.
 - Recently Deleted stores app-managed imported items. It cannot restore files that were permanently deleted from a connected folder.
+- Delete App Data removes app-managed imported copies, albums, stories, recent history, favourites, Private Album ciphertext, settings and FILICS cache. It does not delete the original source files in a connected device folder or change the GitHub repository.
 - Browser storage can be cleared by the user, browser or operating system. Keep separate backups of important files.
+
+## UtiliX AI endpoint contract
+
+The optional endpoint is configured in **Settings → UtiliX AI**. Use an HTTPS serverless/backend endpoint that keeps provider API credentials server-side. FILICS does not contain a provider key. The endpoint accepts `multipart/form-data` fields:
+
+- `operation` — requested action such as `describe`, `caption`, `ocr`, `object-remove`, `background-remove`, `image-expand`, `remaster`, `people`, `places` or `video-reframe`
+- `prompt` — the user's instruction
+- `image` or `video` — optional selected media file
+
+Return JSON with `text`, `caption`, `message`, `imageBase64`, `imageDataUrl` or `imageUrl`, or return an image response body. A custom endpoint must implement this contract and the appropriate CORS policy. Real generative edits, OCR, semantic people recognition and video subject reframing are not performed locally by FILICS; they require a working configured AI endpoint. Basic organization, metadata reading and image adjustments work locally.
 
 ## Development notes
 
